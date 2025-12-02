@@ -56,6 +56,8 @@
 
     {{-- Aquí se cargan todas las vistas --}}
     <main class="container">
+        {{-- Support both component slot ({{ $slot }}) and traditional section('content') views --}}
+        {{ $slot ?? '' }}
         @yield('content')
     </main>
 

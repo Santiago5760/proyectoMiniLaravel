@@ -6,5 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
-    protected $fillable = ['marca', 'modelo', 'anio', 'precio'];
+    protected $fillable = ['marca', 'modelo', 'anio', 'precio', 'category_id'];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
 }

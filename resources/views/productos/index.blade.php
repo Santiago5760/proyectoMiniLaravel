@@ -51,6 +51,15 @@
                 </div>
 
                 <div class="col-md-2">
+                    <select name="category_id" class="form-control" required>
+                        <option value="">Seleccionar categoría</option>
+                        @foreach($categories as $cat)
+                            <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
+                <div class="col-md-2">
                     <button class="btn btn-primary w-100">Agregar</button>
                 </div>
             </div>
@@ -70,7 +79,8 @@
                         <th>Modelo</th>
                         <th>Año</th>
                         <th>Precio</th>
-                        <th width="120">Acción</th>
+                        <th>Categoría</th>
+                        <th width="160">Acción</th>
                     </tr>
                 </thead>
 
@@ -82,15 +92,18 @@
                             <td>{{ $carro->anio }}</td>
                             <td>${{ number_format($carro->precio, 2) }}</td>
 
-                            <td>
-                                <form action="/productos/{{ $carro->id }}" method="POST">
-                                    @csrf
-                                    @method('DELETE')
+                            <td>{{ $carro->category ? $carro->category->name : '-' }}</td>
 
-                                    <button class="btn btn-danger btn-sm w-100">
-                                        Eliminar
-                                    </button>
-                                </form>
+                            <td>
+                                <div class="d-grid gap-2">
+                                    <a href="/productos/{{ $carro->id }}/edit" class="btn btn-sm btn-secondary">Editar</a>
+
+                                    <form action="/productos/{{ $carro->id }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button class="btn btn-danger btn-sm">Eliminar</button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     @endforeach
